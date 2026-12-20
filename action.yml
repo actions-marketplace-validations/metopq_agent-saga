@@ -1,0 +1,22 @@
+name: "Agent Saga WAL & Rollback Auditor"
+description: "Verify AI agent Saga execution logs, idempotency conflicts, DAG rollback order, and hash-chain integrity in CI."
+author: "Rashid (metopq)"
+branding:
+  icon: "rotate-ccw"
+  color: "blue"
+inputs:
+  plan:
+    description: "Path to a Saga execution trace JSON file."
+    required: true
+  format:
+    description: "Output format: markdown, json, or sarif."
+    required: false
+    default: "markdown"
+runs:
+  using: "composite"
+  steps:
+    - name: Run agent-saga audit
+      shell: bash
+      env:
+        PYTHONPATH: "${{ github.action_path }}"
+      run: python3 -m agent_saga.cli audit "${{ inputs.plan }}" --format "${{ inputs.format }}"

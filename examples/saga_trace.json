@@ -1,0 +1,8 @@
+{
+  "saga_id": "travel-booking-2026-001",
+  "steps": [
+    {"step_id": "flight_1", "tool": "book_flight", "kind": "COMPENSATABLE", "compensator": "cancel_flight", "state": "SUCCEEDED", "idempotency_key": "saga_t1_f1", "payload_hash": "aaa111"},
+    {"step_id": "hotel_1", "tool": "book_hotel", "kind": "COMPENSATABLE", "compensator": null, "state": "SUCCEEDED", "idempotency_key": "saga_t1_h1", "payload_hash": "bbb222"},
+    {"step_id": "charge_1", "tool": "charge_card", "kind": "COMPENSATABLE", "compensator": "refund_card", "state": "FAILED_UNKNOWN", "idempotency_key": "saga_t1_c1", "payload_hash": "ccc333"}
+  ]
+}
